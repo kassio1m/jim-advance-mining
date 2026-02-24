@@ -1,0 +1,32 @@
+1. Start jim-mining,PolyZone, QBprogressbar and vrp_target in server.cfg
+2. Add in your vrp/client/base.lua (or any client side in vrp) progressBar Start function: 
+ 
+ function tvRP.Progressbar(name, label, duration, useWhileDead, canCancel, disableControls, animation, prop, propTwo, onFinish, onCancel, icon)
+    exports['QBprogressbar']:ProgressStart(
+        {
+        name = name:lower(),
+        duration = duration,
+        label = label,
+        icon = icon,
+        useWhileDead = useWhileDead,
+        canCancel = canCancel,
+        controlDisables = disableControls,
+        animation = animation,
+        prop = prop,
+        propTwo = propTwo,
+    },
+    function(cancelled)
+        if not cancelled then
+            if onFinish then
+                onFinish()
+            end
+        else
+            if onCancel then
+                onCancel()
+            end
+        end
+    end)
+end
+
+3. Add file mining.lua from vrp-items folder in vrp/cfg/item/mining.lua, then load it in your vrp/cfg/items.lua | load_item_pack("mining")
+4. Configure the config.lua from jim-mining and that's it!
